@@ -34,8 +34,11 @@ public class UserService {
         userRepository.save(userEntry);
 
     }
-
-
+    public void saveAdmin(User userEntry){
+        userEntry.setPassword(passwordEncoder.encode(userEntry.getPassword()));
+        userEntry.setRoles(Arrays.asList("USER","ADMIN"));
+        userRepository.save(userEntry);
+    }
 
     public List<User> getAll(){
         return userRepository.findAll();
